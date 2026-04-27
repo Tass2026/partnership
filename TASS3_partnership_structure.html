@@ -1,0 +1,520 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  gap: 2px;
+  padding: 0 4px;
+}
+.tab {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.tab.active { color: var(--color-text-primary); border-bottom-color: #1A6B1A; }
+.tab:hover:not(.active) { color: var(--color-text-primary); }
+
+.section { display: none; padding: 1.25rem 1rem; }
+.section.active { display: block; }
+
+.label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-secondary); margin-bottom: 8px; }
+
+.section-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.section-sub { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.25rem; line-height: 1.6; }
+
+/* Tier cards */
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.tier-card {
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+.tier-top { padding: 12px 14px 10px; }
+.tier-accent { width: 100%; height: 4px; }
+.tier-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.tier-price { font-size: 12px; color: var(--color-text-secondary); }
+.tier-items { padding: 0 14px 12px; }
+.tier-item {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  padding: 5px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.45;
+}
+.tier-item:last-child { border-bottom: none; }
+.tier-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* Value grid */
+.value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.value-card {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 14px;
+}
+.value-icon { font-size: 16px; margin-bottom: 6px; }
+.value-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.value-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.55; }
+
+/* Process steps */
+.steps { display: flex; flex-direction: column; gap: 1px; }
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 500;
+  color: var(--color-text-secondary);
+  flex-shrink: 0; margin-top: 1px;
+}
+.step-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+.step-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.step-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+
+/* Outreach table */
+.out-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+.out-card {
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 14px;
+}
+.out-type { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+.out-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+.out-list { list-style: none; }
+.out-list li { font-size: 12px; color: var(--color-text-secondary); padding: 3px 0; display: flex; gap: 6px; align-items: flex-start; }
+
+/* Metrics */
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 12px; text-align: center; }
+.metric-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.metric-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; }
+
+/* Divider line */
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1rem 0; }
+
+/* Highlight box */
+.highlight {
+  background: var(--color-background-secondary);
+  border-left: 3px solid #E87722;
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  padding: 12px 14px;
+  margin-bottom: 1rem;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+</style>
+
+<h2 class="sr-only">TASS 3.0 Partnership Structure — tiers, value exchange, outreach strategy and onboarding process</h2>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('tiers', this)">Partnership tiers</button>
+  <button class="tab" onclick="show('value', this)">What partners get</button>
+  <button class="tab" onclick="show('outreach', this)">Who to approach</button>
+  <button class="tab" onclick="show('process', this)">Closing process</button>
+  <button class="tab" onclick="show('deliverables', this)">Deliverables</button>
+</div>
+
+<!-- TIERS -->
+<div id="tiers" class="section active">
+  <div class="section-title">Five partnership tiers</div>
+  <p class="section-sub">Each tier has a clear price, clear deliverables, and a clear reason to exist. No vagueness — sponsors should know exactly what they're buying.</p>
+
+  <div class="tiers">
+    <div class="tier-card">
+      <div class="tier-accent" style="background:#D4AF37;"></div>
+      <div class="tier-top">
+        <div class="tier-name">Title Sponsor</div>
+        <div class="tier-price">₦8,000,000+</div>
+      </div>
+      <div class="tier-items">
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>Summit named after brand</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>Opening keynote slot (5 mins)</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>Full stage + all screen branding</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>MC mention every break</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>All digital + print assets</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>Prime exhibition booth</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>VIP table — 10 guests</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>Post-event recap video</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>6-month social partnership</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#D4AF37;"></div>Grant fund naming rights</div>
+      </div>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-accent" style="background:#1A6B1A;"></div>
+      <div class="tier-top">
+        <div class="tier-name">Strategic Sponsor</div>
+        <div class="tier-price">₦4,000,000 – ₦7,000,000</div>
+      </div>
+      <div class="tier-items">
+        <div class="tier-item"><div class="tier-dot" style="background:#1A6B1A;"></div>3-min session slot or panel seat</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#1A6B1A;"></div>Stage + rollup branding</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#1A6B1A;"></div>5 dedicated social posts</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#1A6B1A;"></div>All digital + print logo</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#1A6B1A;"></div>Exhibition booth</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#1A6B1A;"></div>VIP table — 8 guests</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#1A6B1A;"></div>Post-event recap feature</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#1A6B1A;"></div>Grant program association</div>
+      </div>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-accent" style="background:#E87722;"></div>
+      <div class="tier-top">
+        <div class="tier-name">Supporting Sponsor</div>
+        <div class="tier-price">₦1,500,000 – ₦3,500,000</div>
+      </div>
+      <div class="tier-items">
+        <div class="tier-item"><div class="tier-dot" style="background:#E87722;"></div>Banner + rollup branding</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#E87722;"></div>Logo on all materials</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#E87722;"></div>3 dedicated social posts</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#E87722;"></div>Exhibition booth</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#E87722;"></div>VIP table — 5 guests</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#E87722;"></div>Post-event mention</div>
+      </div>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-accent" style="background:#888;"></div>
+      <div class="tier-top">
+        <div class="tier-name">Community Sponsor</div>
+        <div class="tier-price">₦300,000 – ₦1,000,000</div>
+      </div>
+      <div class="tier-items">
+        <div class="tier-item"><div class="tier-dot" style="background:#888;"></div>Logo on materials</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#888;"></div>1 dedicated social post</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#888;"></div>Exhibition table</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#888;"></div>3 guest passes</div>
+      </div>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-accent" style="background:#0D4A9A;"></div>
+      <div class="tier-top">
+        <div class="tier-name">In-Kind Partner</div>
+        <div class="tier-price">Value-based</div>
+      </div>
+      <div class="tier-items">
+        <div class="tier-item"><div class="tier-dot" style="background:#0D4A9A;"></div>Venue, catering, AV, printing</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#0D4A9A;"></div>Tech tools + software access</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#0D4A9A;"></div>Speaker accommodation</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#0D4A9A;"></div>Community-tier branding</div>
+        <div class="tier-item"><div class="tier-dot" style="background:#0D4A9A;"></div>Logo on materials</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    One Title Sponsor only — exclusivity is the premium. Once it's gone, it's gone. Use scarcity as a closing tool.
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-val" style="color:#D4AF37;">₦8M+</div><div class="metric-label">Title sponsor floor</div></div>
+    <div class="metric"><div class="metric-val" style="color:#1A6B1A;">₦4–7M</div><div class="metric-label">Strategic tier</div></div>
+    <div class="metric"><div class="metric-val" style="color:#E87722;">₦1.5–3.5M</div><div class="metric-label">Supporting tier</div></div>
+    <div class="metric"><div class="metric-val">₦20M+</div><div class="metric-label">Total funding target</div></div>
+  </div>
+</div>
+
+<!-- VALUE -->
+<div id="value" class="section">
+  <div class="section-title">What every partner gets</div>
+  <p class="section-sub">Beyond logos and mentions — here's the real value proposition for every sponsor category.</p>
+
+  <div class="value-grid">
+    <div class="value-card">
+      <div class="value-title">Direct audience access</div>
+      <div class="value-desc">1,000+ students physically in the room. 5,000+ online across LinkedIn, Instagram, Facebook and YouTube. All aged 18–30. All high-intent.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Talent pipeline</div>
+      <div class="value-desc">TASS attracts the top students across faculties. Meet your next hire, intern or brand ambassador before any competitor does.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Brand positioning</div>
+      <div class="value-desc">Companies that invest in African youth are remembered long after the event. This is loyalty built at its deepest level — before the customer has any money.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Multi-platform coverage</div>
+      <div class="value-desc">Pre-event posts, live coverage, recap video. Your logo and name appear before, during and after across all four platforms.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Grant association</div>
+      <div class="value-desc">Name the grant fund. Your brand becomes permanently linked to the innovators you empower — their stories become your story.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Movement alignment</div>
+      <div class="value-desc">TASS 3.0 is the third edition and growing. Partners from edition one are remembered as those who believed first. Early partners are founding partners.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Exhibition floor access</div>
+      <div class="value-desc">Set up your brand activations directly with 1,000 students. Demo products, run sign-ups, recruit, collect leads.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Sponsor fulfillment report</div>
+      <div class="value-desc">After the event, every partner receives a report with attendee numbers, social reach, media mentions, photos and video proof of every deliverable.</div>
+    </div>
+  </div>
+</div>
+
+<!-- OUTREACH -->
+<div id="outreach" class="section">
+  <div class="section-title">Who to approach — and in what order</div>
+  <p class="section-sub">Start with companies who already have a reason to care about young Africans. The best sponsors are the ones who want this audience for their business, not just for CSR optics.</p>
+
+  <div class="out-grid">
+    <div class="out-card">
+      <div class="out-type" style="color:#D4AF37;">Tier A — Title targets</div>
+      <div class="out-title">Financial services + Telcos</div>
+      <ul class="out-list">
+        <li><span>→</span>Access Bank (youth banking)</li>
+        <li><span>→</span>GTBank / Guaranty Trust</li>
+        <li><span>→</span>Zenith Bank</li>
+        <li><span>→</span>MTN Nigeria Foundation</li>
+        <li><span>→</span>Airtel Nigeria</li>
+        <li><span>→</span>Flutterwave</li>
+        <li><span>→</span>Paystack</li>
+      </ul>
+    </div>
+
+    <div class="out-card">
+      <div class="out-type" style="color:#1A6B1A;">Tier A — Strategic targets</div>
+      <div class="out-title">Tech + FMCG + Oil</div>
+      <ul class="out-list">
+        <li><span>→</span>Google Nigeria</li>
+        <li><span>→</span>Microsoft MENA/Africa</li>
+        <li><span>→</span>Nestlé Nigeria</li>
+        <li><span>→</span>Nigerian Breweries</li>
+        <li><span>→</span>TotalEnergies Nigeria</li>
+        <li><span>→</span>Andela</li>
+        <li><span>→</span>Interswitch Group</li>
+      </ul>
+    </div>
+
+    <div class="out-card">
+      <div class="out-type" style="color:#E87722;">Tier B — Supporting</div>
+      <div class="out-title">SMEs + Regional businesses</div>
+      <ul class="out-list">
+        <li><span>→</span>Abuja-based law firms</li>
+        <li><span>→</span>Private hospitals / clinics</li>
+        <li><span>→</span>Real estate developers</li>
+        <li><span>→</span>Logistics companies</li>
+        <li><span>→</span>Online education platforms</li>
+        <li><span>→</span>Local media houses</li>
+      </ul>
+    </div>
+
+    <div class="out-card">
+      <div class="out-type" style="color:#0D4A9A;">Grant funders</div>
+      <div class="out-title">Foundations + Gov agencies</div>
+      <ul class="out-list">
+        <li><span>→</span>Tony Elumelu Foundation</li>
+        <li><span>→</span>NITDA</li>
+        <li><span>→</span>Fate Foundation</li>
+        <li><span>→</span>Bank of Industry (BOI)</li>
+        <li><span>→</span>NASSCOM Foundation</li>
+        <li><span>→</span>African Development Bank</li>
+        <li><span>→</span>British Council Nigeria</li>
+      </ul>
+    </div>
+
+    <div class="out-card">
+      <div class="out-type" style="color:#888;">In-kind targets</div>
+      <div class="out-title">Venue + Services + Tech</div>
+      <ul class="out-list">
+        <li><span>→</span>Uni Abuja (venue, free)</li>
+        <li><span>→</span>Catering companies</li>
+        <li><span>→</span>AV + sound firms</li>
+        <li><span>→</span>Print shops</li>
+        <li><span>→</span>Uber / Bolt (transport)</li>
+        <li><span>→</span>Notion / Slack / Zoom</li>
+      </ul>
+    </div>
+
+    <div class="out-card">
+      <div class="out-type" style="color:#993C8B;">Media partners</div>
+      <div class="out-title">Amplification (no cash needed)</div>
+      <ul class="out-list">
+        <li><span>→</span>TechCabal</li>
+        <li><span>→</span>Stears Business</li>
+        <li><span>→</span>Channels TV</li>
+        <li><span>→</span>Campus press clubs</li>
+        <li><span>→</span>Nigerian Tribune</li>
+        <li><span>→</span>Youth-focused podcasts</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight">
+    Approach companies where you have a personal connection first — warm introductions close 5× faster than cold emails. Build your contact map before sending the deck.
+  </div>
+</div>
+
+<!-- CLOSING PROCESS -->
+<div id="process" class="section">
+  <div class="section-title">How to close a sponsor — step by step</div>
+  <p class="section-sub">Most sponsorships fail not because the pitch was bad, but because there was no follow-up system. Here's the exact process from first contact to signed agreement.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Map your warm connections</div>
+        <div class="step-desc">Before sending anything, list every person The Forge team knows who works at, or knows someone at, a target company. A warm intro is worth 10 cold emails. Create a shared spreadsheet: Company | Contact | Connection | Status.</div>
+        <span class="step-tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary);">Week 1 — now</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Send the deck with a personalised message</div>
+        <div class="step-desc">Never send a generic email. Every outreach message references something specific about the company — their youth initiative, their recent campaign, their stated values. Keep it short: 4–5 lines, one clear ask, one link to the deck.</div>
+        <span class="step-tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary);">Week 2 — May</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Follow up exactly 3 business days later</div>
+        <div class="step-desc">One short follow-up email if no response. Then a WhatsApp or LinkedIn message if still no response after 5 days. If no reply after two touches, move on — don't beg. Keep the relationship warm for next year.</div>
+        <span class="step-tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary);">Ongoing</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Schedule a 20-minute call — not a long meeting</div>
+        <div class="step-desc">When they respond, ask for 20 minutes — not an hour. Respect their time. On the call: 3 minutes on TASS vision, 3 minutes on the audience, 5 minutes on the tier you're recommending for them specifically, 9 minutes for questions. Always close with a specific next step: "Can we confirm by Friday?"</div>
+        <span class="step-tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary);">Call stage</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Send a sponsorship agreement within 24 hours</div>
+        <div class="step-desc">Never leave a verbal yes hanging. Send a simple 1-page agreement the same day listing: tier name, amount, deliverables, payment deadline, and cancellation clause. Use Google Docs or a PDF. Signed agreements prevent "we changed our minds" situations.</div>
+        <span class="step-tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary);">Post-call</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-title">Collect 50% upfront, 50% on the day</div>
+        <div class="step-desc">Never do work before you see money. Request 50% deposit on signing. Remaining 50% paid no later than 2 weeks before the event. This protects The Forge and gives sponsors a clear payment timeline.</div>
+        <span class="step-tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary);">Payment</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div>
+        <div class="step-title">Deliver and document everything</div>
+        <div class="step-desc">For every deliverable in the agreement, take a photo or screenshot as proof. After the event, send each sponsor a Fulfillment Report: what was promised, what was delivered, reach numbers, photos. This is what converts a one-time sponsor into a repeat partner for TASS 4.0.</div>
+        <span class="step-tag" style="background:var(--color-background-secondary);color:var(--color-text-secondary);">Post-event</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELIVERABLES -->
+<div id="deliverables" class="section">
+  <div class="section-title">Sponsor deliverables — what you commit to</div>
+  <p class="section-sub">Every deliverable must be trackable. If you can't prove you delivered it, it doesn't count — and the sponsor won't come back.</p>
+
+  <div class="divider"></div>
+  <div class="label">Pre-event deliverables (May – August)</div>
+  <div class="value-grid" style="margin-bottom:1rem;">
+    <div class="value-card">
+      <div class="value-title">Logo placement</div>
+      <div class="value-desc">Website, event flyer, registration page, email newsletters, all printed materials. Screenshot every placement and store in a shared folder.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Dedicated social posts</div>
+      <div class="value-desc">Post per agreement on LinkedIn, Instagram, Facebook. Tag the sponsor's official account every time. Save screenshot + engagement stats.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Speaker / exhibitor briefing</div>
+      <div class="value-desc">Send all Title and Strategic sponsors a detailed briefing doc 4 weeks before the event: schedule, booth setup instructions, AV specs, contact info.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="label">On-the-day deliverables (summit day)</div>
+  <div class="value-grid" style="margin-bottom:1rem;">
+    <div class="value-card">
+      <div class="value-title">Stage branding</div>
+      <div class="value-desc">Logos on main backdrop, side banners, screens before/after sessions. Photograph the stage clearly showing sponsor branding before audience arrives.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">MC mentions</div>
+      <div class="value-desc">Script the MC to mention Title and Strategic sponsors at the start of every session. Do not leave this to chance — write it into the MC brief word for word.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Exhibition booth</div>
+      <div class="value-desc">Confirm booth location and setup time 2 weeks before event. Have a Forge team member assigned to each booth to help sponsors set up and troubleshoot.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">VIP treatment</div>
+      <div class="value-desc">VIP guests get reserved front-row seating, dedicated badges, priority accreditation, and a welcome pack with event programme and schedule.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="label">Post-event deliverables (within 2 weeks)</div>
+  <div class="value-grid" style="margin-bottom:1rem;">
+    <div class="value-card">
+      <div class="value-title">Fulfillment report</div>
+      <div class="value-desc">1–2 page document: total attendance, social reach numbers, photos of every deliverable, media coverage links. Send to every sponsor within 14 days.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">Recap video feature</div>
+      <div class="value-desc">Title and Strategic sponsors appear in the official recap video — brand logo visible. Post to all four social platforms and tag the sponsor.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-title">TASS 4.0 early offer</div>
+      <div class="value-desc">Every sponsor gets first right of refusal for TASS 4.0 at a locked-in rate. This converts sponsors into long-term partners and secures next year's budget early.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
